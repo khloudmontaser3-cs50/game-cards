@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>لعبة الكروت 🃏</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f2f2f2;
+    }
+    h1 {
+      color: #333;
+    }
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 100px);
+      grid-gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .card {
+      width: 100px;
+      height: 100px;
+      background: #1e90ff;
+      color: white;
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .card.flipped {
+      background: #fff;
+      color: #333;
+      border: 2px solid #1e90ff;
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+  <h1>لعبة الكروت 🃏</h1>
+  <p>جرب تلاقي كل الكروت المتشابهة 🎉</p>
+  <div class="game-board" id="board"></div>
+
+  <script>
+    const symbols = ['🍎','🍌','🍒','🍇','🍉','🍍','🥝','🍑'];
+    let cards = [...symbols, ...symbols]; // نكررهم مرتين
+    let flippedCards = [];
+    let matchedCards = [];
+
+    // نخلط الكروت
+    cards.sort(() => 0.5 - Math.random());
+
+    const board = document.getElementById('board');
+
+    // نرسم الكروت
+    cards.forEach((symbol, index) => {
+      const card = document.createElement('div');
+      card.classList.add('card');
+      card.dataset.symbol = symbol;
+      card.dataset.index = index;
+      card.innerHTML = '?';
+      board.appendChild(card);
+
+      card.addEventListener('click', () => {
+        if (flippedCards.length < 2 && !card.classList.contains('flipped')) {
+          card.classList.add('flipped');
+          card.innerHTML = symbol;
+          flippedCards.push(card);
+
+          if (flippedCards.length === 2) {
+            checkMatch();
+          }
+        }
+      });
+    });
+
+    function checkMatch() {
+      const [card1, card2] = flippedCards;
+      if (card1.dataset.symbol === card2.dataset.symbol) {
+        matchedCards.push(card1, card2);
+        flippedCards = [];
+        if (matchedCards.length === cards.length) {
+          setTimeout(() => alert('🎉 مبروك! خلصت اللعبة 🎉'), 500);
+        }
+      } else {
+        setTimeout(() => {
+          card1.classList.remove('flipped');
+          card2.classList.remove('flipped');
+          card1.innerHTML = '?';
+          card2.innerHTML = '?';
+          flippedCards = [];
+        }, 800);
+      }
+    }
+  </script>
+</body>
+</html>
